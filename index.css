@@ -5,8 +5,8 @@
     --texto-suave: #cdbfe6;
     --acento: #ff5fd2;
     --acento-2: #3ff0ff;
-    /* cian complementario */
     --alto-header: 60px;
+    --scroll-fondo: #12071f;
 }
 
 * {
@@ -19,14 +19,7 @@
 
 /* =========================================================
    BARRA DE SCROLL GLOBAL (se aplica a todo lo que tenga scroll)
-   Pégalo en index.css, justo después del reset (* { margin:0... })
-   ========================================================= */
-
-:root {
-    --scroll-fondo: #12071f;
-}
-
-/* ---------- Chrome, Edge, Safari, Opera: estilo pixel con hover ---------- */
+========================================================= */
 *::-webkit-scrollbar {
     width: 12px;
     height: 12px;
@@ -39,9 +32,7 @@
 *::-webkit-scrollbar-thumb {
     background: var(--morado);
     border: 2px solid var(--scroll-fondo);
-    /* da el efecto "hundido" */
     box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .22);
-    /* reflejo pixel arriba a la izquierda */
 }
 
 *::-webkit-scrollbar-thumb:hover {
@@ -56,7 +47,6 @@
     background: var(--scroll-fondo);
 }
 
-/* flechas de arriba y abajo: fuera, la barra queda más limpia */
 *::-webkit-scrollbar-button {
     display: none;
 }
@@ -74,11 +64,12 @@
     }
 }
 
+
+
 html,
 body {
     height: 100%;
     overflow: hidden;
-    /* una sola pantalla, sin scroll */
 }
 
 body {
@@ -125,7 +116,6 @@ header .logo img {
 .nav-principal {
     display: flex;
     gap: 6px;
-    min-width: 0;
 }
 
 .nav-principal button {
@@ -137,7 +127,7 @@ header .logo img {
     padding: 10px 14px;
     cursor: pointer;
     white-space: nowrap;
-    transition: color .15s, border-color .15s, box-shadow .15s;
+    transition: color .15s, border-color .15s;
 }
 
 .nav-principal button:hover {
@@ -148,7 +138,6 @@ header .logo img {
 
 /* =========================================================
    MAIN + FONDO
-   Capas: fondo (1) < escena 3D (2) < texto (3) < scanlines (4) < paneles (10)
    ========================================================= */
 main {
     position: relative;
@@ -167,18 +156,6 @@ main {
         linear-gradient(180deg, #140623 0%, #0d0617 100%);
 }
 
-main .overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(13, 6, 23, .35);
-    backdrop-filter: blur(8px);
-    box-shadow:
-        inset 0 0 50px rgba(190, 80, 255, .25),
-        inset 0 0 100px rgba(255, 100, 200, .15);
-    pointer-events: none;
-    z-index: 1;
-}
-
 /* mancha rosa detrás del escritorio */
 main::before {
     content: "";
@@ -190,7 +167,7 @@ main::before {
     right: 6%;
     top: 8%;
     border-radius: 50%;
-    background: rgba(255, 95, 210, .35);
+    background: rgba(255, 95, 210, 0.116);
     filter: blur(90px);
     animation: flota 14s ease-in-out infinite alternate;
 }
@@ -206,15 +183,9 @@ main::before {
     left: 22%;
     bottom: -14%;
     border-radius: 50%;
-    background: rgba(63, 240, 255, .16);
+    background: rgba(63, 239, 255, 0.288);
     filter: blur(90px);
     animation: flota 18s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes flota {
-    to {
-        transform: translate(-6vw, 6vh) scale(1.2);
-    }
 }
 
 /* scanlines estilo CRT (no bloquean el mouse) */
@@ -228,11 +199,7 @@ main::after {
     animation: scan 8s linear infinite;
 }
 
-@keyframes scan {
-    to {
-        background-position: 0 60px;
-    }
-}
+
 
 /* =========================================================
    HERO (texto a la izquierda)
@@ -274,8 +241,8 @@ main::after {
     pointer-events: auto;
 }
 
-/* entrada escalonada */
 .hero-text>* {
+    /* entrada escalonada */
     animation: entra .5s steps(5) calc(var(--d, 0) * 1s) both;
 }
 
@@ -283,32 +250,25 @@ main::after {
     --d: .10;
 }
 
-/* saludo */
 .hero-text> :nth-child(2) {
     --d: .30;
 }
 
-/* nombre */
 .hero-text> :nth-child(3) {
     --d: 1.2;
 }
 
-/* frase */
 .hero-text> :nth-child(4) {
     --d: 1.5;
 }
 
-/* etiquetas */
 .hero-text> :nth-child(5) {
     --d: 1.8;
 }
 
-/* botones */
 .hero-text> :nth-child(6) {
     --d: 2.0;
 }
-
-/* redes */
 
 @keyframes entra {
     from {
@@ -331,15 +291,12 @@ main::after {
     font-size: clamp(16px, 8cqi, 48px);
     line-height: 1.15;
     text-transform: uppercase;
-
-    /* degradado rosa → cian */
     background: linear-gradient(90deg, var(--acento) 0%, #c77dff 55%, var(--acento-2) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     text-shadow: none;
     filter: drop-shadow(0 0 10px rgba(255, 95, 210, .55)) drop-shadow(0 0 28px rgba(107, 63, 160, .8));
-
     animation:
         entra .5s steps(5) calc(var(--d, 0) * 1s) both,
         glitch 6s 4s infinite;
@@ -348,7 +305,6 @@ main::after {
 .hero-text h1 .ln {
     display: block;
     min-height: 1.15em;
-    /* evita saltos mientras se "escribe" */
 }
 
 @keyframes glitch {
@@ -715,7 +671,7 @@ main::after {
 /*====== Sobremi*/
 .panel-card-sobremi {
     display: grid;
-    grid-template-areas: 
+    grid-template-areas:
         "Foto Datos Datos"
         "SobreMi SobreMi SobreMi"
         "Skills Skills Skills"
@@ -726,7 +682,7 @@ main::after {
 }
 
 /* Imagen: arriba a la izquierda */
-.t-sobremi-foto{
+.t-sobremi-foto {
     grid-area: Foto;
     border: 1px solid var(--morado);
 }
@@ -804,7 +760,7 @@ main::after {
 
 /* posición de cada skill (para escalonar las animaciones) */
 .t-sobremi-skills li:nth-child(1) {
-    --i: 0;
+    -i: 0;
 }
 
 .t-sobremi-skills li:nth-child(2) {
@@ -843,9 +799,8 @@ main::after {
     --i: 9;
 }
 
-/* si agregas más skills, añade aquí la siguiente línea: li:nth-child(11) { --i: 10; } */
 
-/* ---------- Hover ---------- */
+
 .t-sobremi-skills li:hover {
     translate: -2px -4px;
     scale: 1.08;
@@ -903,8 +858,6 @@ main::after {
 .t-sobremi-article4 p {
     font-size: 16px;
 }
-
-
 
 
 .cards-container {
@@ -970,14 +923,6 @@ main::after {
         padding: 25px 15px;
     }
 }
-
-
-
-
-
-
-
-
 
 
 .t-panel-img {
@@ -1081,23 +1026,144 @@ main::after {
     color: var(--texto-suave);
 }
 
-/* Contacto */
+/* CONTACTO */
+.panel-card-contacto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    height: 100%;
+    padding: 30px;
+}
+
+/* Estado */
+.contacto-estado {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 30px;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.contacto-estado span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 10px #4ade80;
+}
+
+/* Encabezado */
+.contacto-header {
+    text-align: center;
+    max-width: 420px;
+}
+
+.contacto-header h2 {
+    font-size: clamp(30px, 5vw, 42px);
+    margin-bottom: 10px;
+}
+
+.contacto-header p {
+    color: var(--texto-suave);
+    line-height: 1.7;
+}
+
+/* Enlaces */
 .enlaces {
-    list-style: none;
+    width: 100%;
+    max-width: 420px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    list-style: none;
+    padding: 0;
 }
 
 .enlaces a {
-    font-size: 18px;
-    color: var(--texto-suave);
-    border-bottom: 1px solid var(--morado);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--texto);
+    transition: .25s ease;
 }
 
 .enlaces a:hover {
-    color: var(--acento);
     border-color: var(--acento);
+    background: var(--superficie);
+    transform: translateY(-3px);
+}
+
+.enlace-icono {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--morado);
+    color: white;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.enlaces a>span:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.enlaces small {
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.flecha {
+    color: var(--texto-suave);
+    font-size: 20px;
+    transition: .2s;
+}
+
+.enlaces a:hover .flecha {
+    color: var(--acento);
+    transform: translate(3px, -3px);
+}
+
+/* Botón */
+.contacto-boton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--morado);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.contacto-boton:hover {
+    background: var(--acento);
+    transform: translateY(-2px);
+}
+
+/* Pie */
+.contacto-footer {
+    color: var(--texto-suave);
+    font-size: 12px;
+    text-align: center;
 }
 
 /* =========================================================
