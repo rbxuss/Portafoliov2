@@ -1,6 +1,3 @@
-/* =========================================================
-   ESTADO COMPARTIDO ENTRE LA ESCENA Y LOS PANELES
-   ========================================================= */
 let panelAbierto = false;   // la escena se pausa mientras haya un panel abierto
 let descubierto = false;    // true cuando la persona ya interactuó (hover, arrastre o clic)
 

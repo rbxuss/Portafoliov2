@@ -35,8 +35,7 @@
     </header>
 
     <main>
-      <section class="Presentacion">
-
+      <div class="Presentacion">
         <!-- ========== TEXTO ========== -->
         <section class="hero">
           <div class="hero-text">
@@ -93,28 +92,29 @@
 
         <!-- ========== FONDO + ESCENA 3D ========== -->
         <div class="overlay"></div>
-        <div id="escena-3d" class="hero-gato-caja" role="img"
-          aria-label="Escena 3D de bloques: gata gamer frente a un escritorio, con ventanas flotantes que abren cada sección."></div>
+        <div id="escena-3d" class="hero-gato-caja" role="img"aria-label="Escena 3D de bloques: gata gamer frente a un escritorio, con ventanas flotantes que abren cada sección."></div>
 
         <p class="pista" aria-hidden="true">
           <span class="solo-mouse">Arrastra para rotar · Haz clic en las
-            ventanas con nombre</span>
+            ventanas con nombre
+          </span>
           <span class="solo-tactil">Desliza para rotar · Toca las ventanas con
-            nombre</span>
+            nombre 
+          </span>
         </p>
 
         <!-- ========== PANELES ========== -->
-        <div class="panel" id="sobre-mi" role="dialog" aria-modal="true"
+        <section class="panel" id="sobre-mi" role="dialog" aria-modal="true"
           aria-labelledby="t-sobre-mi" hidden>
           <div class="panel-card">
             <button type="button" class="panel-cerrar"
               aria-label="Cerrar">&times;</button>
-            <section class="panel-card-sobremi">
-              <article class="t-sobremi-article1">
+            <div class="panel-card-sobremi">
+              <article class="t-sobremi-foto">
                 <img src="https://i.ibb.co/pB3wvK8L/image.png" alt="t-img_mia"
                   class="t-panel-img">
               </article>
-              <article class="t-sobremi-article2">
+              <article class="t-sobremi-datos">
                 <div class="t-sobremi-texto">
                   <h3>Julián Andrés Carvajalino Quintero</h3>
                   <p class="t-profesion">INGENIERO DE SISTEMAS</p>
@@ -124,7 +124,7 @@
                   <h3>Email: julian.carvajalino@gmail.com</h3>
                 </div>
               </article>
-              <article class="t-sobremi-article3">
+              <article class="t-sobremi-skills">
                 <ul>
                   <li>HTML</li>
                   <li>CSS</li>
@@ -133,9 +133,9 @@
                   <li>Three.js</li>
                   <li>PHP</li>
                   <li>Laravel</li>
-                  <li>Python</li>
                   <li>MySQL</li>
                   <li>Git</li>
+                  <li>Api Rest</li>
                 </ul>
               </article>
               <article class="t-sobremi-article4">
@@ -154,15 +154,56 @@
                   resultados positivos.</p>
                 </p>
               </article>
-            </section>
-          </div>
-        </div>
+              <article class="t-sobremi-article-quepuedohacer">   
+                    <div class="cards-container">
+                        <article class="card">
+                            <div class="card-icon">⌘</div>
+                            <h3>Desarrollo de aplicaciones</h3>
+                            <p>Construcción de aplicaciones web funcionales y dinámicas.</p>
+                        </article>
 
-        <div class="panel" id="experiencia" role="dialog" aria-modal="true"
+                        <article class="card">
+                            <div class="card-icon">▤</div>
+                            <h3>Gestión de bases de datos</h3>
+                            <p>Diseño de estructuras, relaciones, consultas y manejo de información.</p>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-icon">⚙</div>
+                            <h3>Automatización de procesos</h3>
+                            <p>Creación de herramientas para simplificar tareas y optimizar procesos.</p>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-icon">⇄</div>
+                            <h3>Integración de sistemas</h3>
+                            <p>Conexión de aplicaciones, servicios, APIs y componentes.</p>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-icon">⬡</div>
+                            <h3>Diseño y arquitectura</h3>
+                            <p>Organización de módulos, lógica y estructuras para desarrollar sistemas mantenibles.</p>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-icon">▥</div>
+                            <h3>Análisis de datos</h3>
+                            <p>Procesamiento, análisis y visualización de datos para obtener información útil.</p>
+                        </article>
+
+                  </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="experiencia" role="dialog" aria-modal="true"
           aria-labelledby="t-experiencia" hidden>
           <div class="panel-card">
-            <button type="button" class="panel-cerrar"
-              aria-label="Cerrar">&times;</button>
+            <button type="button" class="panel-cerrar" aria-label="Cerrar">
+              &times;
+            </button>
             <h2 id="t-experiencia">Experiencia</h2>
             <ul class="linea">
               <li>
@@ -177,9 +218,9 @@
               </li>
             </ul>
           </div>
-        </div>
+        </section>
 
-        <div class="panel" id="proyectos" role="dialog" aria-modal="true"
+        <section class="panel" id="proyectos" role="dialog" aria-modal="true"
           aria-labelledby="t-proyectos" hidden>
           <div class="panel-card">
             <button type="button" class="panel-cerrar"
@@ -194,9 +235,9 @@
                   qué es y con qué lo hiciste.]</p></a>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div class="panel" id="contacto" role="dialog" aria-modal="true"
+        <section class="panel" id="contacto" role="dialog" aria-modal="true"
           aria-labelledby="t-contacto" hidden>
           <div class="panel-card">
             <button type="button" class="panel-cerrar"
@@ -204,18 +245,18 @@
             <h2 id="t-contacto">Contacto</h2>
             <p>¿Tienes una idea o una oportunidad? Escríbeme.</p>
             <ul class="enlaces">
-              <li><a
-                  href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a></li>
-              <li><a href="https://github.com/TU-USUARIO" target="_blank"
-                  rel="noopener">GitHub</a></li>
-              <li><a href="https://linkedin.com/in/TU-USUARIO" target="_blank"
-                  rel="noopener">LinkedIn</a></li>
-            </ul>
-            <a href="cv.pdf" download class="btn btn-primario">Descargar CV</a>
+              <li>
+                <a href="mailto:juliancarvajalaino8@gmail.com">juliancarvajalaino8@gmail.com</a>
+              </li>
+              <li>
+                <a href="https://github.com/TU-USUARIO" target="_blank" rel="noopener">GitHub</a></li>
+              <li>
+                <a href="https://linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener">LinkedIn</a></li>
+            </ul>     
           </div>
-        </div>
+        </section>
 
-      </section>
+      </div>
     </main>
 
     <!-- Three.js r128 -->
