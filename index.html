@@ -22,16 +22,14 @@
       </a>
 
       <!-- Menú visible: abre los mismos paneles que las ventanas del 3D -->
-      <nav class="nav-principal" aria-label="Secciones del portafolio">
-        <button type="button" data-abrir="sobre-mi" aria-haspopup="dialog">Sobre
-          mí</button>
-        <button type="button" data-abrir="experiencia"
-          aria-haspopup="dialog">Experiencia</button>
-        <button type="button" data-abrir="proyectos"
-          aria-haspopup="dialog">Proyectos</button>
-        <button type="button" data-abrir="contacto"
-          aria-haspopup="dialog">Contacto</button>
+      <nav id="nav-principal" class="nav-principal" aria-label="Secciones del portafolio">
+        <button type="button" data-abrir="sobre-mi" aria-haspopup="dialog">Sobre mí</button>
+        <button type="button" data-abrir="experiencia" aria-haspopup="dialog">Experiencia</button>
+        <button type="button" data-abrir="proyectos" aria-haspopup="dialog">Proyectos</button>
+        <button type="button" data-abrir="contacto" aria-haspopup="dialog">Contacto</button>
       </nav>
+      <button type="button" class="hamburguesa" aria-label="Menú"
+        aria-expanded="false" aria-controls="nav-principal">☰</button>
     </header>
 
     <main>
@@ -151,7 +149,6 @@
                   los que trabajo. Eso me permite colaborar de manera efectiva:
                   coordino, me comunico con el equipo y enfrento los retos con
                   resultados positivos.</p>
-                </p>
               </article>
               <article class="t-sobremi-article-quepuedohacer">   
                     <div class="cards-container">
@@ -299,8 +296,8 @@
     </main>
 
     <!-- Three.js r128 -->
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="index.js"></script>
+    <script src="Interaction.js"></script>
   </body>
 </html>

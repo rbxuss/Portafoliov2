@@ -136,6 +136,19 @@ header .logo img {
     box-shadow: 3px 3px 0 var(--acento-2);
 }
 
+.hamburguesa{
+    display: none;
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--texto-suave);
+    background: none;
+    border: 2px solid var(--morado);
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+}
+
 /* =========================================================
    MAIN + FONDO
    ========================================================= */
@@ -593,7 +606,7 @@ main::after {
     width: 100%;
     height: 100%;
     max-width: 940px;
-    max-height: 90%;
+    max-height: 85%;
     overflow-y: auto;
     /* si el contenido es largo, se desplaza dentro */
     padding: 40px;
@@ -677,7 +690,7 @@ main::after {
         "Skills Skills Skills"
         "QuePuedoHacer QuePuedoHacer QuePuedoHacer";
     grid-template-columns: 210px 1fr 1fr;
-    grid-template-rows: 210px 260px 140px;
+    grid-template-rows: 210px auto auto auto;
     gap: 20px;
 }
 
@@ -693,6 +706,10 @@ main::after {
     flex-direction: column;
     align-items: center;
     border: 1px solid var(--morado);
+}
+
+.t-sobremi-datos h3 {
+    overflow-wrap: anywhere;
 }
 
 .t-sobremi-skills {
@@ -718,8 +735,7 @@ main::after {
 .t-sobremi-skills ul {
     display: flex;
     flex-direction: row;
-    flex-wrap: balance;
-    /* si no caben en una línea, bajan a la siguiente */
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 12px;
@@ -936,7 +952,7 @@ main::after {
 /* Estilos de los artículos */
 .panel-card-sobremi article {
     min-width: 0;
-    padding: 10px;
+    padding: 5px;
     box-sizing: border-box;
 }
 
@@ -951,10 +967,16 @@ main::after {
     margin-top: 0;
 }
 
-/* Adaptación a móviles */
-@media (max-width: 480px) {
+/* Adaptación del panel a pantallas estrechas */
+@media (max-width: 700px) {
     .panel-card-sobremi {
-        grid-template-columns: 110px minmax(0, 1fr);
+        grid-template-areas:
+            "Foto Datos"
+            "Skills Skills"
+            "SobreMi SobreMi"
+            "QuePuedoHacer QuePuedoHacer";
+        grid-template-columns: minmax(90px, 30vw) minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto;
     }
 
     .t-panel-img {
@@ -963,13 +985,43 @@ main::after {
         aspect-ratio: 1 / 1;
     }
 
+    .t-sobremi-datos h3 {
+        font-size: clamp(13px, 3.5vw, 16px);
+    }
+
+    .t-sobremi-datos p {
+        font-size: 14px;
+    }
+
+    .t-sobremi-article4 p {
+        font-size: 15px;
+    }
+
     .panel-card-sobremi article {
         padding: 8px;
     }
+
+    .t-sobremi-foto {
+        align-self: start;
+    }
 }
 
-.panel-card-sobremi article {
-    padding: 5px;
+@media (max-width: 380px) {
+    .panel-card-sobremi {
+        grid-template-areas:
+            "Foto"
+            "Datos"
+            "Skills"
+            "SobreMi"
+            "QuePuedoHacer";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto auto;
+    }
+
+    .t-sobremi-foto {
+        width: min(100%, 130px);
+        justify-self: center;
+    }
 }
 
 /* Experiencia */
@@ -1189,13 +1241,29 @@ main::after {
     }
 
     .nav-principal {
-        overflow-x: auto;
-        scrollbar-width: none;
+        display: none;
+    }
+
+    .nav-principal.is-open {
+        position: fixed;
+        z-index: 20;
+        top: var(--alto-header);
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px;
+        background: linear-gradient(to right, #240433, #20064b);
+        border: 1px solid var(--morado);
     }
 
     .nav-principal button {
         font: 500 13px 'Space Grotesk', sans-serif;
         padding: 8px 8px;
+    }
+
+    .hamburguesa {
+        display: block;
     }
 
     .hero {
@@ -1248,6 +1316,7 @@ main::after {
     .panel-card {
         padding: 28px 22px;
     }
+
 }
 
 /* =========================================================
