@@ -4,21 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Julian Andrés Carvajalino Quintero | Desarrollador Web</title>
-    <meta name="description"
-      content="Portafolio de Julian Carvajalino: experiencias web interactivas con 3D y datos.">
+    <meta name="description" content="Portafolio de Julian Carvajalino: experiencias web interactivas con 3D y datos.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap"
-      rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="responsive.css">
   </head>
 
   <body>
     <header>
       <a href="#" class="logo" aria-label="Inicio">
-        <img src="https://i.ibb.co/m5TYHz9v/image-removebg-preview.png"
-          alt="Logo de Julian">
+        <img src="https://i.ibb.co/m5TYHz9v/image-removebg-preview.png" alt="Logo de Julian">
       </a>
 
       <!-- Menú visible: abre los mismos paneles que las ventanas del 3D -->
@@ -28,8 +25,7 @@
         <button type="button" data-abrir="proyectos" aria-haspopup="dialog">Proyectos</button>
         <button type="button" data-abrir="contacto" aria-haspopup="dialog">Contacto</button>
       </nav>
-      <button type="button" class="hamburguesa" aria-label="Menú"
-        aria-expanded="false" aria-controls="nav-principal">☰</button>
+      <button type="button" class="hamburguesa" aria-label="Menú" aria-expanded="false" aria-controls="nav-principal">☰</button>
     </header>
 
     <main>
@@ -89,7 +85,7 @@
         </section>
 
         <!-- ========== FONDO + ESCENA 3D ========== -->
-        <div id="escena-3d" class="hero-gato-caja" role="img"aria-label="Escena 3D de bloques: gata gamer frente a un escritorio, con ventanas flotantes que abren cada sección."></div>
+        <div id="escena-3d" class="hero-gato-caja" role="img" aria-label="Escena 3D de bloques: gata gamer frente a un escritorio, con ventanas flotantes que abren cada sección."></div>
 
         <p class="pista" aria-hidden="true">
           <span class="solo-mouse">Arrastra para rotar · Haz clic en las
@@ -194,8 +190,7 @@
           </div>
         </section>
 
-        <section class="panel" id="experiencia" role="dialog" aria-modal="true"
-          aria-labelledby="t-experiencia" hidden>
+        <section class="panel" id="experiencia" role="dialog" aria-modal="true" aria-labelledby="t-experiencia" hidden>
           <div class="panel-card">
             <button type="button" class="panel-cerrar" aria-label="Cerrar">
               &times;
@@ -216,20 +211,45 @@
           </div>
         </section>
 
-        <section class="panel" id="proyectos" role="dialog" aria-modal="true"
-          aria-labelledby="t-proyectos" hidden>
+        <section class="panel" id="proyectos" role="dialog" aria-modal="true" aria-labelledby="t-proyectos" hidden>
           <div class="panel-card">
-            <button type="button" class="panel-cerrar"
-              aria-label="Cerrar">&times;</button>
-            <h2 id="t-proyectos">Proyectos</h2>
-            <div class="rejilla">
-              <a href="#" class="proyecto"><h3>[Proyecto 1]</h3><p>[Una línea de
-                  qué es y con qué lo hiciste.]</p></a>
-              <a href="#" class="proyecto"><h3>[Proyecto 2]</h3><p>[Una línea de
-                  qué es y con qué lo hiciste.]</p></a>
-              <a href="#" class="proyecto"><h3>[Proyecto 3]</h3><p>[Una línea de
-                  qué es y con qué lo hiciste.]</p></a>
+            <button type="button" class="panel-cerrar" aria-label="Cerrar">&times;</button>
+            <div class="t-proyecto">
+              <h2 id="t-proyectos">Proyectos</h2>
+              <p>Elige uno para ver de qué trata.</p>
             </div>
+            <div class="container-proyectos">
+              <nav class="lista-proyectos" aria-label="Lista de proyectos">
+                <button type="button" class="proyecto-selector is-active" data-project="0" aria-pressed="true">
+                  <strong>[Proyecto 1]</strong>
+                  <span>[Una línea de qué es y con qué lo hiciste.]</span>
+                </button>
+                <button type="button" class="proyecto-selector" data-project="1" aria-pressed="false">
+                  <strong>[Proyecto 2]</strong>
+                  <span>[Una línea de qué es y con qué lo hiciste.]</span>
+                </button>
+                <button type="button" class="proyecto-selector" data-project="2" aria-pressed="false">
+                  <strong>[Proyecto 3]</strong>
+                  <span>[Una línea de qué es y con qué lo hiciste.]</span>
+                </button>
+              </nav>
+              <article class="detalle-proyecto" aria-live="polite">
+                <div class="project-preview">
+                  <span>Aquí irá tu captura</span>
+                </div>
+                <h3 class="nombre-proyecto">[Proyecto 1]</h3>
+                <p class="descripcion-proyecto">[Dos o tres frases: qué problema resuelve y qué parte hiciste tú.]</p>
+                <div class="Protecto_LDP" aria-label="Tecnologías utilizadas">
+                  <span># Interfaz 3D</span>
+                  <span># Frontend</span>
+                </div>
+                <div class="acciones-proyecto">
+                  <a class="demo-link" href="#" target="_blank" rel="noopener noreferrer">VER DEMO</a>
+                  <a class="github-link" href="#" target="_blank" rel="noopener noreferrer">GITHUB</a>
+                </div>
+              </article>
+            </div>
+            <p class="ayuda-proyectos" aria-hidden="true">Flechas ↑↓ para cambiar de proyecto</p>
           </div>
         </section>
 
