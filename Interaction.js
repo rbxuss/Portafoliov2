@@ -33,17 +33,17 @@
       github: 'https://github.com/rbxuss/Bodega3D'
     },
     {
-      nombre: '[Proyecto 2]',
-      descripcion: '[Describe aquí el problema, la solución y tu participación en el proyecto.]',
-      tecnologias: ['# Web App', '# JavaScript'],
-      imagen: '',
-      demo: '#',
-      github: '#'
+      nombre: 'Gran Destino',
+      descripcion: 'Diseño de pagina para reservas de hotel con modulo de Cliente y Administracion aun en proceso para la ejecucion por parte de un proyecto integral',
+      tecnologias: ['JavaScript', 'Html','Css','React','Vite'],
+      imagen: 'https://i.postimg.cc/cLf34c3g/Captura-de-pantalla-2026-11-29-192313.png',
+      demo: 'https://sistemadereservasr.netlify.app/',
+      github: 'https://github.com/rbxuss/Sistema-de-Reservas'
     },
     {
       nombre: '[Proyecto 3]',
       descripcion: '[Describe aquí el objetivo del proyecto y las tecnologías que utilizaste.]',
-      tecnologias: ['# Datos', '# Backend'],
+      tecnologias: ['JavaScript', 'Html','Css','React','Vite'],
       imagen: '',
       demo: '#',
       github: '#'
