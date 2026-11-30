@@ -25,12 +25,12 @@
 
   const proyectos = [
     {
-      nombre: '[Proyecto 1]',
-      descripcion: '[Dos o tres frases: qué problema resuelve y qué parte hiciste tú.]',
-      tecnologias: ['# Interfaz 3D', '# Frontend'],
-      imagen: '',
-      demo: '#',
-      github: '#'
+      nombre: 'Bodega 3D',
+      descripcion: 'Es un diseño sin conexion a una BD debido a la proteccion de datos, que esta enfocado en el uso del entorno de appscript, conectado a una hoja de calculo',
+      tecnologias: ['Three.js', 'HtML','Css','JavaScript'],
+      imagen: 'https://i.postimg.cc/cJ6Fbj28/Captura-de-pantalla-2026-11-29-185205.png',
+      demo: 'https://rbxuss.github.io/Bodega3D/',
+      github: 'https://github.com/rbxuss/Bodega3D'
     },
     {
       nombre: '[Proyecto 2]',
