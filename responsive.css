@@ -101,34 +101,6 @@
     }
 }
 
-/* Experiencia */
-.linea {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-}
-
-.linea li {
-    padding-left: 18px;
-    border-left: 3px solid var(--morado);
-}
-
-.fecha {
-    font-size: 14px;
-    color: var(--texto-suave);
-}
-
-.linea h3,
-.proyecto h3 {
-    font-size: 20px;
-    color: var(--texto);
-    margin: 4px 0;
-}
-
-.linea p {
-    font-size: 16px;
-}
 
 /* Proyectos */
 .rejilla {
