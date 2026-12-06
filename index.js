@@ -389,7 +389,12 @@ function descubrir() {
     theta -= (e.clientX - lx) * 0.006; phi = Math.min(1.45, Math.max(0.35, phi - (e.clientY - ly) * 0.006));
     lx = e.clientX; ly = e.clientY;
   });
-  cv.addEventListener('wheel', e => { e.preventDefault(); radius = clampR(radius * (1 + e.deltaY * 0.001)); }, { passive: false });
+  cv.addEventListener('wheel', e => {
+    const scrollablePhone = matchMedia('(max-width: 600px) and (orientation: portrait)').matches;
+    if (scrollablePhone && !e.ctrlKey) return;
+    e.preventDefault();
+    radius = clampR(radius * (1 + e.deltaY * 0.001));
+  }, { passive: false });
 
   // ===== AJUSTE AL TAMAÑO DE LA COLUMNA =====
   function ajustar() {

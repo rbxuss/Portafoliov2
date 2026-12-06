@@ -14,7 +14,7 @@
 
   <body>
     <header>
-      <a href="#" class="logo" aria-label="Inicio">
+      <a href="#inicio" class="logo" aria-label="Inicio">
         <img src="https://i.ibb.co/m5TYHz9v/image-removebg-preview.png" alt="Logo de Julian">
       </a>
 
@@ -29,7 +29,7 @@
     </header>
 
     <main>
-      <div class="Presentacion">
+      <div class="Presentacion" id="inicio">
         <!-- ========== TEXTO ========== -->
         <section class="hero">
           <div class="hero-text">
@@ -84,7 +84,17 @@
           </div>
         </section>
 
-        <!-- ========== FONDO + ESCENA 3D ========== -->
+        <a class="cambio-vista cambio-vista-gato" href="#vista-gato">
+          <span>Ver gato 3D</span><span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <section class="vista-gato" id="vista-gato" aria-label="Vista interactiva 3D">
+        <a class="cambio-vista cambio-vista-inicio" href="#inicio">
+          <span aria-hidden="true">↑</span><span>Inicio</span>
+        </a>
+
+        <!-- ========== ESCENA 3D ========== -->
         <div id="escena-3d" class="hero-gato-caja" role="img" aria-label="Escena 3D de bloques: gata gamer frente a un escritorio, con ventanas flotantes que abren cada sección."></div>
 
         <p class="pista" aria-hidden="true">
@@ -95,9 +105,10 @@
             nombre 
           </span>
         </p>
+      </section>
 
-        <!-- ========== PANELES ========== -->
-        <section class="panel" id="sobre-mi" role="dialog" aria-modal="true"
+      <!-- ========== PANELES ========== -->
+      <section class="panel" id="sobre-mi" role="dialog" aria-modal="true"
           aria-labelledby="t-sobre-mi" hidden>
           <div class="panel-card">
             <button type="button" class="panel-cerrar"
@@ -188,9 +199,9 @@
               </article>
             </div>
           </div>
-        </section>
+      </section>
 
-        <section class="panel" id="experiencia" role="dialog" aria-modal="true" aria-labelledby="t-experiencia" hidden>
+      <section class="panel" id="experiencia" role="dialog" aria-modal="true" aria-labelledby="t-experiencia" hidden>
           <div class="panel-card">
             <div class="panel-card-experiencia">
               <button type="button" class="panel-cerrar" aria-label="Cerrar"> &times; </button>
@@ -290,9 +301,9 @@
               </div>
             </div>
           </div>
-        </section>
+      </section>
 
-        <section class="panel" id="proyectos" role="dialog" aria-modal="true" aria-labelledby="t-proyectos" hidden>
+      <section class="panel" id="proyectos" role="dialog" aria-modal="true" aria-labelledby="t-proyectos" hidden>
           <div class="panel-card">
             <button type="button" class="panel-cerrar" aria-label="Cerrar">&times;</button>
             <div class="t-proyecto">
@@ -333,9 +344,9 @@
               </article>
             </div>
           </div>
-        </section>
+      </section>
 
-        <section class="panel" id="contacto" role="dialog" aria-modal="true" aria-labelledby="t-contacto" hidden>
+      <section class="panel" id="contacto" role="dialog" aria-modal="true" aria-labelledby="t-contacto" hidden>
           <div class="panel-card">
             <div class="panel-card-contacto">
                 <button type="button" class="panel-cerrar" aria-label="Cerrar">&times;
@@ -393,8 +404,7 @@
                 </span>
             </div>
           </div>
-        </section>
-      </div>
+      </section>
     </main>
 
     <!-- Three.js r128 -->

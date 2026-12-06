@@ -2,6 +2,15 @@
 (() => {
     const hamburguesa = document.querySelector('.hamburguesa');
     const navPrincipal = document.querySelector('.nav-principal');
+    const main = document.querySelector('main');
+    const vistaMovilVertical = window.matchMedia('(max-width: 600px) and (orientation: portrait)');
+    let modoMovilVertical = vistaMovilVertical.matches;
+
+    window.addEventListener('resize', () => {
+        if (vistaMovilVertical.matches === modoMovilVertical) return;
+        main.scrollTop = 0;
+        modoMovilVertical = vistaMovilVertical.matches;
+    });
 
     hamburguesa.addEventListener('click', () => {
         const abierto = navPrincipal.classList.toggle('is-open');

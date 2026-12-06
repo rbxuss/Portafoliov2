@@ -1,275 +1,4 @@
-
-
-/* Responsive */
-@media (max-width: 800px) {
-    .cards-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 500px) {
-    .cards-container {
-        grid-template-columns: 1fr;
-    }
-
-    .capacidades {
-        padding: 25px 15px;
-    }
-}
-
-
-.t-panel-img {
-    display: block;
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-    background: var(--acento-2);
-}
-
-/* Estilos de los artículos */
-.panel-card-sobremi article {
-    min-width: 0;
-    padding: 5px;
-    box-sizing: border-box;
-}
-
-/* Espaciado del contenido */
-.t-sobremi-datos p,
-.t-sobremi-article4 p {
-    line-height: 1.6;
-    margin: 0 0 12px;
-}
-
-.t-sobremi-article4 h2 {
-    margin-top: 0;
-}
-
-/* Adaptación del panel a pantallas estrechas */
-@media (max-width: 700px) {
-    .panel-card-sobremi {
-        grid-template-areas:
-            "Foto Datos"
-            "Skills Skills"
-            "SobreMi SobreMi"
-            "QuePuedoHacer QuePuedoHacer";
-        grid-template-columns: minmax(90px, 30vw) minmax(0, 1fr);
-        grid-template-rows: auto auto auto auto;
-    }
-
-    .t-panel-img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1 / 1;
-    }
-
-    .t-sobremi-datos h3 {
-        font-size: clamp(13px, 3.5vw, 16px);
-    }
-
-    .t-sobremi-datos p {
-        font-size: 14px;
-    }
-
-    .t-sobremi-article4 p {
-        font-size: 15px;
-    }
-
-    .panel-card-sobremi article {
-        padding: 8px;
-    }
-
-    .t-sobremi-foto {
-        align-self: start;
-    }
-}
-
-@media (max-width: 380px) {
-    .panel-card-sobremi {
-        grid-template-areas:
-            "Foto"
-            "Datos"
-            "Skills"
-            "SobreMi"
-            "QuePuedoHacer";
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto auto auto auto;
-    }
-
-    .t-sobremi-foto {
-        width: min(100%, 130px);
-        justify-self: center;
-    }
-}
-
-
-/* Proyectos */
-.rejilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 16px;
-}
-
-.proyecto {
-    display: block;
-    padding: 20px;
-    border: 2px solid var(--morado);
-    color: inherit;
-    transition: border-color .2s, background .2s;
-}
-
-.proyecto:hover {
-    border-color: var(--acento);
-    background: rgba(255, 95, 210, .08);
-}
-
-.proyecto p {
-    font-size: 15px;
-    color: var(--texto-suave);
-}
-
-/* CONTACTO */
-.panel-card-contacto {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    height: 100%;
-    padding: 30px;
-}
-
-/* Estado */
-.contacto-estado {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 7px 14px;
-    border: 1px solid var(--borde);
-    border-radius: 30px;
-    color: var(--texto-suave);
-    font-size: 13px;
-}
-
-.contacto-estado span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 10px #4ade80;
-}
-
-/* Encabezado */
-.contacto-header {
-    text-align: center;
-    max-width: 420px;
-}
-
-.contacto-header h2 {
-    font-size: clamp(30px, 5vw, 42px);
-    margin-bottom: 10px;
-}
-
-.contacto-header p {
-    color: var(--texto-suave);
-    line-height: 1.7;
-}
-
-/* Enlaces */
-.enlaces {
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    list-style: none;
-    padding: 0;
-}
-
-.enlaces a {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px;
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    text-decoration: none;
-    color: var(--texto);
-    transition: .25s ease;
-}
-
-.enlaces a:hover {
-    border-color: var(--acento);
-    background: var(--superficie);
-    transform: translateY(-3px);
-}
-
-.enlace-icono {
-    display: grid;
-    place-items: center;
-    min-width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    background: var(--morado);
-    color: white;
-    font-weight: bold;
-    font-size: 19px;
-}
-
-.enlaces a>span:nth-child(2) {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-}
-
-.enlaces small {
-    color: var(--texto-suave);
-    font-size: 12px;
-}
-
-.flecha {
-    color: var(--texto-suave);
-    font-size: 20px;
-    transition: .2s;
-}
-
-.enlaces a:hover .flecha {
-    color: var(--acento);
-    transform: translate(3px, -3px);
-}
-
-/* Botón */
-.contacto-boton {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    max-width: 420px;
-    padding: 14px;
-    border-radius: 10px;
-    background: var(--morado);
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-    transition: .25s;
-}
-
-.contacto-boton:hover {
-    background: var(--acento);
-    transform: translateY(-2px);
-}
-
-/* Pie */
-.contacto-footer {
-    color: var(--texto-suave);
-    font-size: 12px;
-    text-align: center;
-}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+/* Adaptaciones para tabletas y pantallas medianas */
 @media (max-width: 1100px) {
     .hero {
         width: 48%;
@@ -278,11 +7,17 @@
 
     .nav-principal button {
         font-size: 10px;
-        padding: 10px 10px;
+        padding: 10px;
     }
 }
 
-/* Móvil: el texto va arriba y la escena queda detrás, más abajo */
+@media (max-width: 800px) {
+    .cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Móvil */
 @media (max-width: 700px) {
     body>header {
         padding-right: 8px;
@@ -301,6 +36,8 @@
         display: flex;
         flex-direction: column;
         gap: 4px;
+        max-height: calc(100dvh - var(--alto-header));
+        overflow-y: auto;
         padding: 12px;
         background: linear-gradient(to right, #240433, #20064b);
         border: 1px solid var(--morado);
@@ -308,11 +45,12 @@
 
     .nav-principal button {
         font: 500 13px 'Space Grotesk', sans-serif;
-        padding: 8px 8px;
+        padding: 8px;
     }
 
     .hamburguesa {
         display: block;
+        flex-shrink: 0;
     }
 
     .hero {
@@ -362,20 +100,249 @@
         bottom: 10px;
     }
 
+    .cambio-vista {
+        padding: 12px 14px;
+        font-size: clamp(8px, 2.4vw, 10px);
+    }
+
+    .cambio-vista-gato {
+        bottom: 16px;
+    }
+
+    .cambio-vista-inicio {
+        top: 12px;
+    }
+
     .panel {
         padding: 16px;
     }
 
     .panel-card {
+        max-height: calc(100% - 32px);
         padding: 28px 22px;
     }
 
+    .panel-card-sobremi {
+        grid-template-areas:
+            "Foto Datos"
+            "Skills Skills"
+            "SobreMi SobreMi"
+            "QuePuedoHacer QuePuedoHacer";
+        grid-template-columns: minmax(90px, 30vw) minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto;
+    }
+
+    .t-panel-img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .t-sobremi-datos h3 {
+        font-size: clamp(13px, 3.5vw, 16px);
+    }
+
+    .t-sobremi-datos p {
+        font-size: 14px;
+    }
+
+    .t-sobremi-article4 p {
+        font-size: 15px;
+    }
+
+    .panel-card-sobremi article {
+        padding: 8px;
+    }
+
+    .t-sobremi-foto {
+        align-self: start;
+    }
+
+    #proyectos .panel-card {
+        max-height: calc(100% - 32px);
+        overflow-y: auto;
+    }
+
+    .container-proyectos {
+        grid-template-columns: minmax(0, 1fr);
+        flex: none;
+    }
+
+    .lista-proyectos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .proyecto-selector {
+        min-height: 78px;
+        padding: 10px;
+    }
+
+    .proyecto-selector strong {
+        font-size: 13px;
+    }
+
+    .proyecto-selector span {
+        display: none;
+    }
+
+    .project-preview {
+        height: 180px;
+    }
+
+    .experiencia-proyecto {
+        padding: 12px;
+    }
+
+    .experiencia-caso-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .experiencia-caso-block {
+        min-height: 0;
+    }
 }
 
-/* =========================================================
-   ACCESIBILIDAD: reducir movimiento
-   ========================================================= */
+@media (max-width: 500px) {
+    .cards-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .capacidades {
+        padding: 25px 15px;
+    }
+
+    .panel {
+        padding: 10px;
+    }
+
+    .panel-card {
+        padding: 24px 16px;
+    }
+
+    .panel-card-contacto {
+        padding: 20px 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .panel-card-sobremi {
+        grid-template-areas:
+            "Foto"
+            "Datos"
+            "Skills"
+            "SobreMi"
+            "QuePuedoHacer";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto auto;
+    }
+
+    .t-sobremi-foto {
+        width: min(100%, 130px);
+        justify-self: center;
+    }
+
+    .acciones-proyecto {
+        flex-direction: column;
+        margin-inline: 12px;
+    }
+
+    .acciones-proyecto a {
+        width: 100%;
+    }
+
+    .project-preview,
+    .nombre-proyecto,
+    .descripcion-proyecto,
+    .Protecto_LDP {
+        margin-inline: 12px;
+    }
+}
+
+/* En móviles bajos, permite desplazar el texto si no cabe en vertical */
+@media (max-width: 700px) and (max-height: 560px) {
+    .hero {
+        overflow-y: auto;
+        pointer-events: auto;
+    }
+
+    .hero-text {
+        padding-bottom: 48px;
+    }
+
+    .pista {
+        display: none;
+    }
+}
+
+@media (max-height: 560px) and (min-width: 701px) {
+    .hero {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .hero-text {
+        gap: clamp(8px, 2vh, 18px);
+    }
+}
+
+/* Dos vistas desplazables solo en celular en orientación vertical */
+@media (max-width: 600px) and (orientation: portrait) {
+    main {
+        overflow-x: hidden;
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        scroll-snap-type: y mandatory;
+        overscroll-behavior-y: contain;
+    }
+
+    main::after {
+        position: fixed;
+        inset: var(--alto-header) 0 0;
+    }
+
+    .Presentacion,
+    .vista-gato {
+        height: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    .vista-gato {
+        position: relative;
+        inset: auto;
+        background:
+            radial-gradient(ellipse at 72% 55%, rgba(255, 95, 210, .2), transparent 55%),
+            radial-gradient(ellipse at 15% 45%, rgba(63, 240, 255, .1), transparent 50%),
+            linear-gradient(180deg, #140623 0%, #0d0617 100%);
+    }
+
+    .cambio-vista {
+        display: inline-flex;
+    }
+
+    .panel {
+        position: fixed;
+        inset: var(--alto-header) 0 0;
+    }
+}
+
+@media (hover: none) {
+    .pista .solo-mouse {
+        display: none;
+    }
+
+    .pista .solo-tactil {
+        display: inline;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    main {
+        scroll-behavior: auto;
+    }
 
     main::before,
     main::after,
@@ -387,14 +354,16 @@
     .etiqueta-ventana,
     .pista,
     .panel,
-    .panel-card {
+    .panel-card,
+    .t-sobremi-skills li {
         animation: none;
     }
 
     .nav-principal button,
     .etiqueta-ventana,
     .btn,
-    .redes a {
+    .redes a,
+    .t-sobremi-skills li {
         transition: none;
     }
 }
